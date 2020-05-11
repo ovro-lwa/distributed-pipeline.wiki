@@ -46,5 +46,11 @@ start_workers.py --concurrency 1
 ```
 If it complains about `SSHException('No authentication methods available',)`, you need to create an SSH key pair by running `ssh-keygen` and then enter a unique file name under `~/.ssh`, and an empty passphrase (or not...the key pair will only live on the cluster so it should be safe).
 
+To stop the workers
+```
+pdsh -w astm[04-12] "pkill -15 -u pipeline -f 'celery worker'"
+```
+which sends the SIGTERM signal to processes belonging to user pipeline and containing string `celery worker`.
+
 ## Make code change.
 See `README.md` for development guide. Test your code and `scp` it onto the directory we've been working in `/ope/astro/devel/pipeline/distributed-pipeline`.
