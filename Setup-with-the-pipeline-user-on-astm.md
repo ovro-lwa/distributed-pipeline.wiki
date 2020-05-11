@@ -33,6 +33,8 @@ cd distributed-pipeline
 conda activate py36_orca
 pipenv sync --dev
 ```
+## Make code change.
+See `README.md` for development guide. Test your code and `scp` it onto the directory we've been working in `/ope/astro/devel/pipeline/distributed-pipeline`. This guide focuses on deployement.
 
 ## Start workers
 In the directory `distributed-pipeline`, enter
@@ -40,17 +42,17 @@ In the directory `distributed-pipeline`, enter
 pipenv shell
 ```
 to enter the pipenv environment that was just created.
-Then
+Then run
 ```
 start_workers.py --concurrency 1
 ```
-If it complains about `SSHException('No authentication methods available',)`, you need to create an SSH key pair by running `ssh-keygen` and then enter a unique file name under `~/.ssh`, and an empty passphrase (or not...the key pair will only live on the cluster so it should be safe).
+`start_workers.py` is a convenience script that starts workers on multiple nodes. Use the `-h` flag for the help message.
+
+If it complains about `SSHException('No authentication methods available',)`, you need to create an SSH key pair by running `ssh-keygen` and then enter a unique file name under `~/.ssh`, and an empty passphrase (or not...the key pair will only live on the cluster so it should be safe). Then you need to concatenate the public key to the `~/.ssh/authorized_keys` file by doing `cat ~/.ssh/<key-name>.pub >> authorized_keys`
 
 To stop the workers
 ```
 pdsh -w astm[04-12] "pkill -15 -u pipeline -f 'celery worker'"
 ```
-which sends the SIGTERM signal to processes belonging to user pipeline and containing string `celery worker`.
+which sends the SIGTERM signal to processes belonging to user pipeline and containing string `celery worker`. Currently, if you make code changes that modifies either celery tasks or modules that celery tasks depend on, you would have to kill the workers and start them again. It seems like using the `watchdog` package can make the restart automatic, but it is not done yet.
 
-## Make code change.
-See `README.md` for development guide. Test your code and `scp` it onto the directory we've been working in `/ope/astro/devel/pipeline/distributed-pipeline`.
