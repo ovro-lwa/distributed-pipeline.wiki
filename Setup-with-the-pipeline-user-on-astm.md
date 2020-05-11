@@ -48,7 +48,11 @@ start_workers.py --concurrency 1
 ```
 `start_workers.py` is a convenience script that starts workers on multiple nodes. Use the `-h` flag for the help message.
 
-If it complains about `SSHException('No authentication methods available',)`, you need to create an SSH key pair by running `ssh-keygen` and then enter a unique file name under `~/.ssh`, and an empty passphrase (or not...the key pair will only live on the cluster so it should be safe). Then you need to concatenate the public key to the `~/.ssh/authorized_keys` file by doing `cat ~/.ssh/<key-name>.pub >> authorized_keys`
+If it complains about `SSHException('No authentication methods available',)`, you need to create an SSH key pair by running `ssh-keygen` and then enter a unique file name under `~/.ssh`, and an empty passphrase (or not...the key pair will only live on the cluster so it should be safe). Then you need to concatenate the public key to the `~/.ssh/authorized_keys` file by doing `cat ~/.ssh/<key-name>.pub >> authorized_keys`. and run the following commands to add the private key to the ssh agent
+```
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/<key-name>
+```
 
 To stop the workers
 ```
