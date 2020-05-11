@@ -37,6 +37,12 @@ pipenv sync --dev
 See `README.md` for development guide. Test your code and `scp` it onto the directory we've been working in `/ope/astro/devel/pipeline/distributed-pipeline`. This guide focuses on deployement.
 
 ## Start workers
+If you're just running existing celery tasks with different parameters, you may skip this step. You might want to check the flower interface to see if the `default-*` workers are already running by doing a
+```
+ssh -NTL 5555:localhost:5555 <your-username>@astm.lwa.ovro.caltech.edu
+```
+and then go to your browser and navigate to `localhost:5555`.
+
 In the directory `distributed-pipeline`, enter
 ```
 pipenv shell
@@ -60,3 +66,15 @@ pdsh -w astm[04-12] "pkill -15 -u pipeline -f 'celery worker'"
 ```
 which sends the SIGTERM signal to processes belonging to user pipeline and containing string `celery worker`. Currently, if you make code changes that modifies either celery tasks or modules that celery tasks depend on, you would have to kill the workers and start them again. It seems like using the `watchdog` package can make the restart automatic, but it is not done yet.
 
+### Running code
+As long as you import `orca.proj.celery.app` at some point (either via `from orca.proj.celery import app` or via `import boilerplate`), tasks should get dispatched correctly. Here's what I did in ipython within pipenv shell
+```
+In [1]: from celery import group                                                                        
+
+In [2]: from orca.proj.boilerplate import add                                                           
+
+In [3]: result = group(add.s(a, a) for a in [1,2,3,4,5,6])()                                            
+
+In [4]: result.get()                                                                                    
+Out[4]: [2, 4, 6, 8, 10, 12]
+```
