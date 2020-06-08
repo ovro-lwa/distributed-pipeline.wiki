@@ -1,0 +1,1 @@
+The names of the queue is set by the `queue.prefix` keyword in `~/orca-conf.yml`. See https://github.com/ovro-lwa/distributed-pipeline/blob/master/orca/default-orca-conf.yml for an example.
