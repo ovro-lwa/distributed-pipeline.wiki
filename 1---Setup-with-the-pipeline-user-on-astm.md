@@ -34,11 +34,11 @@ conda activate py36_orca
 pipenv sync --dev
 ```
 ### Jupyter notebook setup
-Jupyter is not a `distributed-pipeline` dependency. It can be installed into your conda environment using `conda install jupyter`. From within the conda environment (i.e. after having run `conda activate`), run
+Jupyter is not a `distributed-pipeline` dependency. It can be installed into your conda environment using `conda install jupyter`. From within the pipenv environment (i.e. after having run `conda activate py36_orca` and `pipenv shell`), run
 ```
-ipython kernel install --user --name=py36_orca
+ipython kernel install --user --name=orca
 ```
-which will add the `py36_orca` kernel as an option in your Jupyter notebook.
+which will add the `orca` kernel as an option in your Jupyter notebook.
 ## Make code change.
 See `README.md` for development guide. Test your code and `scp` it onto the directory we've been working in `/ope/astro/devel/pipeline/distributed-pipeline`. This guide focuses on deployement.
 
