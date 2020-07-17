@@ -66,11 +66,6 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/<key-name>
 ```
 
-To stop the workers
-```
-pdsh -w astm[04-12] "pkill -15 -u pipeline -f 'celery worker'"
-```
-which sends the SIGTERM signal to processes belonging to user pipeline and containing string `celery worker`. Currently, if you make code changes that modifies either celery tasks or modules that celery tasks depend on, you would have to kill the workers and start them again. It seems like using the `watchdog` package can make the restart automatic, but it is not done yet.
 
 ### Running code
 As long as you import `orca.proj.celery.app` at some point (either via `from orca.proj.celery import app` or via `import boilerplate`), tasks should get dispatched correctly. Here's what I did in ipython within pipenv shell
