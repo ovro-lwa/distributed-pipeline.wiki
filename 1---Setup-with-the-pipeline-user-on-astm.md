@@ -39,8 +39,9 @@ Jupyter is not a `distributed-pipeline` dependency. It can be installed into you
 ipython kernel install --user --name=orca
 ```
 which will add the `orca` kernel as an option in your Jupyter notebook.
+
 ## Make code change.
-See `README.md` for development guide. Test your code and `scp` it onto the directory we've been working in `/ope/astro/devel/pipeline/distributed-pipeline`. This guide focuses on deployement.
+See `README.md` for development guide. Test your code and `scp` it onto the directory we've been working in `/ope/astro/devel/pipeline/distributed-pipeline`. This guide focuses on deployement. If you already have workers running, see [3-Stopping-workers](https://github.com/ovro-lwa/distributed-pipeline/wiki/3-Stopping-workers) for how to stop/restart the workers, which is required for the **task** code changes to take effects.
 
 ## Start workers
 If you're just running existing celery tasks with different parameters, you may skip this step. You might want to check the flower interface to see if the `default-*` workers are already running by doing a
