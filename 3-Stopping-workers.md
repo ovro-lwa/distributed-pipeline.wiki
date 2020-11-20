@@ -5,4 +5,4 @@ I haven't managed to translate this to a pdsh command. But basically on each nod
 
 For example mine has `--pidfile=/var/run/celery/yuping.pid` so then I just do a `cat /var/run/celery/yuping.pid` and then `kill` the output of that.
 
-**Update** pdsh command for this is: pdsh -w astm[04-12] “kill \\\`cat /var/run/celery/mmanders.pid\\\`”
+**Update** pdsh command for this is: pdsh -w astm[04-12] “kill \\\`cat /var/run/celery/yuping.pid\\\`”
