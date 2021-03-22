@@ -31,6 +31,7 @@ And then (If it's running in "production" mode, one can presumably skip the `--d
 ```
 cd distributed-pipeline
 conda activate py36_orca
+pip install pipenv
 pipenv sync --dev
 ```
 ### Jupyter notebook setup
