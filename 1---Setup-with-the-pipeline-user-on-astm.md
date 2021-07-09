@@ -1,3 +1,5 @@
+The following setup is for the `pipeline` user. If you're setting up for yourself, replace `pipeline` with your user name.
+
 First log in or `su` as pipeline.
 
 ## Pre-condition
